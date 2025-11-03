@@ -1,0 +1,76 @@
+<!-- templates/admin.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>稿件管理</h2>
+    <hr>
+
+    <!-- 待审核 -->
+    <h4><span class="badge bg-warning text-dark">待审核</span></h4>
+    {% for post in posts if post.status == 'pending' %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text">{{ post.content }}</p>
+                <footer class="blockquote-footer">来自: {{ post.author.username }} <small class="text-muted">{{ post.date_posted.strftime('%Y-%m-%d %H:%M') }}</small></footer>
+                <div class="mt-2">
+                    <a href="{{ url_for('approve_post', post_id=post.id) }}" class="btn btn-success btn-sm">批准</a>
+                    <a href="{{ url_for('reject_post', post_id=post.id) }}" class="btn btn-danger btn-sm">拒绝</a>
+                    <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-secondary btn-sm">编辑</a>
+                    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" style="display: inline;" onsubmit="return confirm('确定要删除这篇稿件吗？');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">删除</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-muted">暂无待审核稿件。</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- 已批准 -->
+    <h4><span class="badge bg-success">已批准</span></h4>
+    {% for post in posts if post.status == 'approved' %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text">{{ post.content }}</p>
+                <footer class="blockquote-footer">来自: {{ post.author.username }} <small class="text-muted">{{ post.date_posted.strftime('%Y-%m-%d %H:%M') }}</small></footer>
+                <div class="mt-2">
+                    <a href="{{ url_for('reject_post', post_id=post.id) }}" class="btn btn-warning btn-sm">下架</a>
+                    <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-secondary btn-sm">编辑</a>
+                    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" style="display: inline;" onsubmit="return confirm('确定要删除这篇稿件吗？');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">删除</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-muted">暂无已批准稿件。</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- 已拒绝 -->
+    <h4><span class="badge bg-danger">已拒绝</span></h4>
+    {% for post in posts if post.status == 'rejected' %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ post.title }}</h5>
+                <p class="card-text">{{ post.content }}</p>
+                <footer class="blockquote-footer">来自: {{ post.author.username }} <small class="text-muted">{{ post.date_posted.strftime('%Y-%m-%d %H:%M') }}</small></footer>
+                <div class="mt-2">
+                    <a href="{{ url_for('approve_post', post_id=post.id) }}" class="btn btn-success btn-sm">批准</a>
+                    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" style="display: inline;" onsubmit="return confirm('确定要删除这篇稿件吗？');">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">删除</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-muted">暂无已拒绝稿件。</p>
+    {% endfor %}
+</div>
+{% endblock %}

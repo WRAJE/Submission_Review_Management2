@@ -1,0 +1,42 @@
+<!-- templates/submit.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">发表新稿件</h2>
+        <p class="text-muted">分享你的想法，让更多人看到。</p>
+    </div>
+
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+
+        <!-- 标题输入框 -->
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-2 text-md-end">
+                {{ form.title.label(class="form-label form-label-custom") }}
+            </div>
+            <div class="col-md-10">
+                {{ form.title(class="form-control form-control-custom", placeholder="请输入一个吸引人的标题") }}
+            </div>
+        </div>
+
+        <!-- 内容文本框 -->
+        <div class="mb-4">
+            <div class="mb-2">
+                {{ form.content.label(class="form-label form-label-custom") }}
+            </div>
+            {{ form.content(class="form-control form-control-custom", rows="15", placeholder="在这里写下你的内容...") }}
+        </div>
+
+
+        <!-- 提交按钮 -->
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-10 d-grid">
+                {{ form.submit(class="btn btn-primary btn-submit-custom") }}
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
